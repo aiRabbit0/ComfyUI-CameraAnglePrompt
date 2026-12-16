@@ -1,0 +1,1648 @@
+{
+  "id": "3f53a460-3f5d-4b3b-948b-1485df932271",
+  "revision": 0,
+  "last_node_id": 39,
+  "last_link_id": 69,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "UNETLoader",
+      "pos": [
+        -1336.2440055219292,
+        180
+      ],
+      "size": [
+        310,
+        100
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.44.2",
+        "Node name for S&R": "UNETLoader"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            1,
+            62
+          ]
+        }
+      ],
+      "title": "Base model",
+      "widgets_values": [
+        "Anima\\Pearly perfect toon v2.safetensors",
+        "default"
+      ],
+      "widgets_values_named": {
+        "unet_name": "Anima\\Pearly perfect toon v2.safetensors",
+        "weight_dtype": "default"
+      },
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 2,
+      "type": "CLIPLoader",
+      "pos": [
+        -1336.2440055219292,
+        330
+      ],
+      "size": [
+        310,
+        125
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.44.2",
+        "Node name for S&R": "CLIPLoader"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            2
+          ]
+        }
+      ],
+      "widgets_values": [
+        "qwen_3_06b_base.safetensors",
+        "stable_diffusion",
+        "default"
+      ],
+      "widgets_values_named": {
+        "clip_name": "qwen_3_06b_base.safetensors",
+        "type": "stable_diffusion",
+        "device": "default"
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 3,
+      "type": "VAELoader",
+      "pos": [
+        -1336.2440055219292,
+        500
+      ],
+      "size": [
+        310,
+        70
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.44.2",
+        "Node name for S&R": "VAELoader"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            25,
+            32,
+            59
+          ]
+        }
+      ],
+      "widgets_values": [
+        "qwen_image_vae.safetensors"
+      ],
+      "widgets_values_named": {
+        "vae_name": "qwen_image_vae.safetensors"
+      },
+      "color": "#322",
+      "bgcolor": "#533"
+    },
+    {
+      "id": 4,
+      "type": "Power Lora Loader (rgthree)",
+      "pos": [
+        -1336.2440055219292,
+        620
+      ],
+      "size": [
+        310,
+        152
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "rgthree-comfy",
+        "ver": "1.0.2610300006",
+        "Show Strengths": "Single Strength",
+        "Match": "",
+        "Node name for S&R": "Power Lora Loader (rgthree)"
+      },
+      "inputs": [
+        {
+          "dir": 3,
+          "name": "model",
+          "type": "MODEL",
+          "link": 1
+        },
+        {
+          "dir": 3,
+          "name": "clip",
+          "type": "CLIP",
+          "link": 2
+        }
+      ],
+      "outputs": [
+        {
+          "dir": 4,
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            3
+          ]
+        },
+        {
+          "dir": 4,
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            13,
+            14,
+            48
+          ]
+        }
+      ],
+      "title": "LoRAs (Turbo OFF por defecto)",
+      "widgets_values": [
+        {},
+        {
+          "type": "PowerLoraLoaderHeaderWidget"
+        },
+        {
+          "on": false,
+          "lora": "Anima\\control\\Turbo-ANIMA-v4.safetensors",
+          "strength": 1,
+          "strengthTwo": null
+        },
+        {},
+        ""
+      ],
+      "widgets_values_named": {
+        "divider": {},
+        "PowerLoraLoaderHeaderWidget": {
+          "type": "PowerLoraLoaderHeaderWidget"
+        },
+        "lora_1": {
+          "on": false,
+          "lora": "Anima\\control\\Turbo-ANIMA-v4.safetensors",
+          "strength": 1,
+          "strengthTwo": null
+        },
+        "divider#2": {},
+        "➕ Add Lora": ""
+      },
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 5,
+      "type": "ModelAttentionBackend",
+      "pos": [
+        -1336.2440055219292,
+        870
+      ],
+      "size": [
+        310,
+        70
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.44.2",
+        "Node name for S&R": "ModelAttentionBackend"
+      },
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 3
+        }
+      ],
+      "outputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "links": [
+            63
+          ]
+        }
+      ],
+      "widgets_values": [
+        "comfy kitchen attention"
+      ],
+      "widgets_values_named": {
+        "attention": "comfy kitchen attention"
+      },
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 6,
+      "type": "easy positive",
+      "pos": [
+        -548.2844978712428,
+        180
+      ],
+      "size": [
+        390,
+        390
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfyui-easy-use",
+        "ver": "1.4.1",
+        "Node name for S&R": "easy positive"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "positive",
+          "type": "STRING",
+          "links": [
+            11
+          ]
+        }
+      ],
+      "title": "Positive (escena, sin personaje)",
+      "widgets_values": [
+        ""
+      ],
+      "widgets_values_named": {
+        "positive": ""
+      },
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 7,
+      "type": "easy negative",
+      "pos": [
+        -548.2844978712428,
+        610
+      ],
+      "size": [
+        390,
+        280
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfyui-easy-use",
+        "ver": "1.4.1",
+        "Node name for S&R": "easy negative"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "negative",
+          "type": "STRING",
+          "links": [
+            16
+          ]
+        }
+      ],
+      "widgets_values": [
+        ""
+      ],
+      "widgets_values_named": {
+        "negative": ""
+      },
+      "color": "#322",
+      "bgcolor": "#533"
+    },
+    {
+      "id": 10,
+      "type": "StringConcatenate",
+      "pos": [
+        299.3574278509507,
+        180
+      ],
+      "size": [
+        291.7155021287572,
+        166
+      ],
+      "flags": {
+        "collapsed": false
+      },
+      "order": 11,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.44.2",
+        "Node name for S&R": "StringConcatenate"
+      },
+      "inputs": [
+        {
+          "name": "string_a",
+          "type": "STRING",
+          "widget": {
+            "name": "string_a"
+          },
+          "link": 67
+        },
+        {
+          "name": "string_b",
+          "type": "STRING",
+          "widget": {
+            "name": "string_b"
+          },
+          "link": 11
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            15
+          ]
+        }
+      ],
+      "title": "Angulo + Escena",
+      "widgets_values": [
+        "",
+        "\n",
+        ","
+      ],
+      "widgets_values_named": {
+        "string_a": "",
+        "string_b": "\n",
+        "delimiter": ","
+      },
+      "color": "#323",
+      "bgcolor": "#535"
+    },
+    {
+      "id": 11,
+      "type": "PreviewAny",
+      "pos": [
+        299.3574278509507,
+        405
+      ],
+      "size": [
+        292.35807427780645,
+        185
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.44.2",
+        "Node name for S&R": "PreviewAny"
+      },
+      "inputs": [
+        {
+          "name": "source",
+          "type": "*",
+          "link": 68
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "title": "Preview angulo",
+      "widgets_values": [],
+      "widgets_values_named": {},
+      "color": "#323",
+      "bgcolor": "#535"
+    },
+    {
+      "id": 12,
+      "type": "CLIPTextEncode",
+      "pos": [
+        300,
+        650
+      ],
+      "size": [
+        291.07292997970785,
+        88
+      ],
+      "flags": {
+        "collapsed": false
+      },
+      "order": 15,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.44.2",
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "inputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "widget": {
+            "name": "text"
+          },
+          "link": 15
+        },
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 13
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            28,
+            60
+          ]
+        }
+      ],
+      "title": "Positive (angulo + escena)",
+      "widgets_values": [
+        ""
+      ],
+      "widgets_values_named": {
+        "text": ""
+      },
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 13,
+      "type": "CLIPTextEncode",
+      "pos": [
+        297.17871392547534,
+        802
+      ],
+      "size": [
+        293.8942160542325,
+        88
+      ],
+      "flags": {
+        "collapsed": false
+      },
+      "order": 14,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.44.2",
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "inputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "widget": {
+            "name": "text"
+          },
+          "link": 16
+        },
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 14
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            29,
+            61
+          ]
+        }
+      ],
+      "title": "Negative",
+      "widgets_values": [
+        ""
+      ],
+      "widgets_values_named": {
+        "text": ""
+      },
+      "color": "#322",
+      "bgcolor": "#533"
+    },
+    {
+      "id": 15,
+      "type": "ResolutionSelector",
+      "pos": [
+        653.3333333332987,
+        603.9285478566865
+      ],
+      "size": [
+        330,
+        150
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.44.2",
+        "Node name for S&R": "ResolutionSelector",
+        "showAdvanced": true
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "width",
+          "type": "INT",
+          "links": [
+            53
+          ]
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "links": [
+            54
+          ]
+        }
+      ],
+      "widgets_values": [
+        "2:3 (Portrait Photo)",
+        1,
+        16
+      ],
+      "widgets_values_named": {
+        "aspect_ratio": "2:3 (Portrait Photo)",
+        "megapixels": 1,
+        "multiple": 16
+      },
+      "color": "#323",
+      "bgcolor": "#535"
+    },
+    {
+      "id": 16,
+      "type": "Seed (rgthree)",
+      "pos": [
+        653.3333333332987,
+        802
+      ],
+      "size": [
+        330,
+        137.14290428662696
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "rgthree-comfy",
+        "ver": "1.0.2610300006",
+        "randomMax": 1125899906842624,
+        "randomMin": 0,
+        "Node name for S&R": "Seed (rgthree)"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "dir": 4,
+          "name": "SEED",
+          "shape": 3,
+          "type": "INT",
+          "links": [
+            66
+          ]
+        }
+      ],
+      "widgets_values": [
+        590236450313840,
+        "",
+        "",
+        "okay"
+      ],
+      "widgets_values_named": {
+        "seed": 590236450313840,
+        "🎲 Randomize Each Time": "",
+        "🎲 New Fixed Random": "",
+        "USE_LAST_SEED": "okay"
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 19,
+      "type": "VAEDecode",
+      "pos": [
+        653.3333333332987,
+        545
+      ],
+      "size": [
+        280,
+        50
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 18,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.44.2",
+        "Node name for S&R": "VAEDecode"
+      },
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 64
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 25
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            34
+          ]
+        }
+      ],
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 20,
+      "type": "LoadImage",
+      "pos": [
+        -976.2270336725242,
+        180
+      ],
+      "size": [
+        387.7232884821166,
+        770
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.44.2",
+        "Node name for S&R": "LoadImage"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            69
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": []
+        }
+      ],
+      "title": "Reference (left)",
+      "widgets_values": [
+        "example.png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "example.png",
+        "upload": "image"
+      },
+      "color": "#2a363b",
+      "bgcolor": "#3f5159"
+    },
+    {
+      "id": 23,
+      "type": "SaveImage",
+      "pos": [
+        1692.1232868480208,
+        180
+      ],
+      "size": [
+        457.4956173303283,
+        759.142904286627
+      ],
+      "flags": {},
+      "order": 23,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.44.2",
+        "Node name for S&R": "SaveImage"
+      },
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 44
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": null
+        }
+      ],
+      "widgets_values": [
+        "ComfyUI"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "ComfyUI"
+      },
+      "color": "#2a363b",
+      "bgcolor": "#3f5159"
+    },
+    {
+      "id": 24,
+      "type": "MarkdownNote",
+      "pos": [
+        -1843.6363636363371,
+        180
+      ],
+      "size": [
+        460,
+        560
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "MarkdownNote"
+      },
+      "inputs": [],
+      "outputs": [],
+      "title": "Como usar",
+      "widgets_values": [
+        "## Anima MultiAngle + Ref Adapter (Role-Ref-KV)\n\nMezcla de dos flujos: **Role-Ref-KV** (la referencia define *quien* se dibuja) + **Camara (angulo)** (define *desde donde* se ve).\n\n### Uso\n1. Carga la imagen en **Reference (left)**.\n2. Ajusta el angulo en **Camara (angulo)** (arrastra en el visor 3D o usa los sliders; rotate 0 frente/90 lado/180 espalda, vertical + arriba/- abajo, zoom 0 lejos/10 cerca). Cambia `style` segun el modelo: tags (Anima/Illustrious/NoobAI), natural (Flux/Qwen/SDXL), qwen_multiangle_lora o numeric. El texto limpio aparece en **Preview angulo**.\n3. En **Positive** escribe solo escena: `1girl, solo`, pose, fondo. Sin nombre de personaje ni ropa.\n4. Ejecuta.\n\n### Como esta conectado\n- **AnimaRoleRefKV** hace el muestreo completo (28 steps, cfg 4, 1 MP). Su LATENT va al preview y a la pasada de refinado.\n- Recibe el modelo **directo del Base model**: el nodo rechaza modelos parcheados (LoRA, Turbo...). Por eso no hay LoRAs antes de el.\n- Su seed viene de **Seed (rgthree)**.\n- Resolucion en multiplos de **16** (ResolutionSelector).\n- **Refinado** (KSampler 2): Turbo + colorfix, 12 steps, cfg 1, denoise 0.4.\n\n### Ajustes\n- Modo rapido: el Turbo en forma de LoRA no sirve en el Ref KV; usa un checkpoint Turbo completo como Base model con steps 8 y cfg 1.\n- Si el angulo no se respeta, exagera `vertical`/`rotate` o anade tags en `extra_tags` (p. ej. `dutch angle`, `foreshortening`).\n\n### Dos personajes\nActiva (Ctrl+B) Reference (right) e Image Stitch, usa `2girls` / `1boy, 1girl` en vez de `solo`, describe izquierda/derecha en el prompt y usa salida horizontal.\n"
+      ],
+      "widgets_values_named": {
+        "text": "## Anima MultiAngle + Ref Adapter (Role-Ref-KV)\n\nMezcla de dos flujos: **Role-Ref-KV** (la referencia define *quien* se dibuja) + **Camara (angulo)** (define *desde donde* se ve).\n\n### Uso\n1. Carga la imagen en **Reference (left)**.\n2. Ajusta el angulo en **Camara (angulo)** (arrastra en el visor 3D o usa los sliders; rotate 0 frente/90 lado/180 espalda, vertical + arriba/- abajo, zoom 0 lejos/10 cerca). Cambia `style` segun el modelo: tags (Anima/Illustrious/NoobAI), natural (Flux/Qwen/SDXL), qwen_multiangle_lora o numeric. El texto limpio aparece en **Preview angulo**.\n3. En **Positive** escribe solo escena: `1girl, solo`, pose, fondo. Sin nombre de personaje ni ropa.\n4. Ejecuta.\n\n### Como esta conectado\n- **AnimaRoleRefKV** hace el muestreo completo (28 steps, cfg 4, 1 MP). Su LATENT va al preview y a la pasada de refinado.\n- Recibe el modelo **directo del Base model**: el nodo rechaza modelos parcheados (LoRA, Turbo...). Por eso no hay LoRAs antes de el.\n- Su seed viene de **Seed (rgthree)**.\n- Resolucion en multiplos de **16** (ResolutionSelector).\n- **Refinado** (KSampler 2): Turbo + colorfix, 12 steps, cfg 1, denoise 0.4.\n\n### Ajustes\n- Modo rapido: el Turbo en forma de LoRA no sirve en el Ref KV; usa un checkpoint Turbo completo como Base model con steps 8 y cfg 1.\n- Si el angulo no se respeta, exagera `vertical`/`rotate` o anade tags en `extra_tags` (p. ej. `dutch angle`, `foreshortening`).\n\n### Dos personajes\nActiva (Ctrl+B) Reference (right) e Image Stitch, usa `2girls` / `1boy, 1girl` en vez de `solo`, describe izquierda/derecha en el prompt y usa salida horizontal.\n"
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 26,
+      "type": "KSampler",
+      "pos": [
+        1320.9073583194363,
+        436.5
+      ],
+      "size": [
+        340.51992187500014,
+        262
+      ],
+      "flags": {},
+      "order": 19,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.44.2",
+        "Node name for S&R": "KSampler"
+      },
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 50
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 28
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 29
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 65
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            31
+          ]
+        }
+      ],
+      "widgets_values": [
+        856366894916398,
+        "randomize",
+        12,
+        1,
+        "er_sde",
+        "simple",
+        0.29999999999999993
+      ],
+      "widgets_values_named": {
+        "seed": 856366894916398,
+        "control_after_generate": "randomize",
+        "steps": 12,
+        "cfg": 1,
+        "sampler_name": "er_sde",
+        "scheduler": "simple",
+        "denoise": 0.29999999999999993
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 27,
+      "type": "VAEDecode",
+      "pos": [
+        1008.1423875392492,
+        650
+      ],
+      "size": [
+        140,
+        46
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 21,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.44.2",
+        "Node name for S&R": "VAEDecode"
+      },
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 31
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 32
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            43
+          ]
+        }
+      ],
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 28,
+      "type": "PreviewImage",
+      "pos": [
+        1006.1332331579285,
+        180
+      ],
+      "size": [
+        264.772215012641,
+        410
+      ],
+      "flags": {},
+      "order": 20,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.44.2",
+        "Node name for S&R": "PreviewImage"
+      },
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 34
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": null
+        }
+      ],
+      "widgets_values": [],
+      "widgets_values_named": {},
+      "color": "#2a363b",
+      "bgcolor": "#3f5159"
+    },
+    {
+      "id": 33,
+      "type": "ColorCorrect",
+      "pos": [
+        1320.9073583194363,
+        761.142904286627
+      ],
+      "size": [
+        270,
+        178
+      ],
+      "flags": {},
+      "order": 22,
+      "mode": 4,
+      "properties": {
+        "cnr_id": "comfyui-art-venture",
+        "ver": "1.1.7",
+        "Node name for S&R": "ColorCorrect"
+      },
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 43
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            44
+          ]
+        }
+      ],
+      "widgets_values": [
+        0,
+        0,
+        5,
+        0,
+        -5,
+        0.8
+      ],
+      "widgets_values_named": {
+        "temperature": 0,
+        "hue": 0,
+        "brightness": 5,
+        "contrast": 0,
+        "saturation": -5,
+        "gamma": 0.8
+      }
+    },
+    {
+      "id": 35,
+      "type": "Power Lora Loader (rgthree)",
+      "pos": [
+        1320.9073583194363,
+        180
+      ],
+      "size": [
+        340.519921875,
+        190
+      ],
+      "flags": {},
+      "order": 16,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "rgthree-comfy",
+        "ver": "1.0.2610300006",
+        "Show Strengths": "Single Strength",
+        "Match": ""
+      },
+      "inputs": [
+        {
+          "dir": 3,
+          "name": "model",
+          "type": "MODEL",
+          "link": 63
+        },
+        {
+          "dir": 3,
+          "name": "clip",
+          "type": "CLIP",
+          "link": 48
+        }
+      ],
+      "outputs": [
+        {
+          "dir": 4,
+          "name": "MODEL",
+          "shape": 3,
+          "type": "MODEL",
+          "links": [
+            50
+          ]
+        },
+        {
+          "dir": 4,
+          "name": "CLIP",
+          "shape": 3,
+          "type": "CLIP",
+          "links": []
+        }
+      ],
+      "widgets_values": [
+        {},
+        {
+          "type": "PowerLoraLoaderHeaderWidget"
+        },
+        {
+          "on": true,
+          "lora": "Anima\\control\\Turbo-ANIMA-v4.safetensors",
+          "strength": 1,
+          "strengthTwo": null
+        },
+        {},
+        ""
+      ],
+      "widgets_values_named": {
+        "divider": {},
+        "PowerLoraLoaderHeaderWidget": {
+          "type": "PowerLoraLoaderHeaderWidget"
+        },
+        "lora_1": {
+          "on": true,
+          "lora": "Anima\\control\\Turbo-ANIMA-v4.safetensors",
+          "strength": 1,
+          "strengthTwo": null
+        },
+        "divider#2": {},
+        "➕ Add Lora": ""
+      },
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 37,
+      "type": "AnimaRoleRefKV",
+      "pos": [
+        653.3333333332987,
+        180
+      ],
+      "size": [
+        330,
+        302
+      ],
+      "flags": {},
+      "order": 17,
+      "mode": 0,
+      "properties": {
+        "aux_id": null,
+        "ver": "unknown",
+        "Node name for S&R": "AnimaRoleRefKV"
+      },
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 62
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 59
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 60
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 61
+        },
+        {
+          "name": "reference",
+          "type": "IMAGE",
+          "link": 69
+        },
+        {
+          "name": "seed",
+          "type": "INT",
+          "widget": {
+            "name": "seed"
+          },
+          "link": 66
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "widget": {
+            "name": "width"
+          },
+          "link": 53
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "widget": {
+            "name": "height"
+          },
+          "link": 54
+        },
+        {
+          "name": "pose_image",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [
+            64,
+            65
+          ]
+        }
+      ],
+      "widgets_values": [
+        "Anima\\reference\\anima-role-ref-kv-v3.1.safetensors",
+        0,
+        "fixed",
+        832,
+        1216,
+        28,
+        4
+      ],
+      "widgets_values_named": {
+        "adapter": "Anima\\reference\\anima-role-ref-kv-v3.1.safetensors",
+        "seed": 0,
+        "control_after_generate": "fixed",
+        "width": 832,
+        "height": 1216,
+        "steps": 28,
+        "cfg": 4
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 39,
+      "type": "CameraAnglePrompt",
+      "pos": [
+        -118.28,
+        180
+      ],
+      "size": [
+        382.48685199098486,
+        710
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "properties": {
+        "aux_id": null,
+        "ver": "unknown",
+        "Node name for S&R": "CameraAnglePrompt"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "angle_prompt",
+          "type": "STRING",
+          "links": [
+            67,
+            68
+          ]
+        }
+      ],
+      "title": "Camara (angulo)",
+      "widgets_values": [
+        0,
+        0,
+        0,
+        "tags",
+        "",
+        ""
+      ],
+      "widgets_values_named": {
+        "rotate": 0,
+        "vertical": 0,
+        "zoom": 0,
+        "style": "tags",
+        "extra_tags": "",
+        "viewer": ""
+      },
+      "color": "#323",
+      "bgcolor": "#535"
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      4,
+      0,
+      "MODEL"
+    ],
+    [
+      2,
+      2,
+      0,
+      4,
+      1,
+      "CLIP"
+    ],
+    [
+      3,
+      4,
+      0,
+      5,
+      0,
+      "MODEL"
+    ],
+    [
+      11,
+      6,
+      0,
+      10,
+      1,
+      "STRING"
+    ],
+    [
+      13,
+      4,
+      1,
+      12,
+      1,
+      "CLIP"
+    ],
+    [
+      14,
+      4,
+      1,
+      13,
+      1,
+      "CLIP"
+    ],
+    [
+      15,
+      10,
+      0,
+      12,
+      0,
+      "STRING"
+    ],
+    [
+      16,
+      7,
+      0,
+      13,
+      0,
+      "STRING"
+    ],
+    [
+      25,
+      3,
+      0,
+      19,
+      1,
+      "VAE"
+    ],
+    [
+      31,
+      26,
+      0,
+      27,
+      0,
+      "LATENT"
+    ],
+    [
+      32,
+      3,
+      0,
+      27,
+      1,
+      "VAE"
+    ],
+    [
+      34,
+      19,
+      0,
+      28,
+      0,
+      "IMAGE"
+    ],
+    [
+      43,
+      27,
+      0,
+      33,
+      0,
+      "IMAGE"
+    ],
+    [
+      44,
+      33,
+      0,
+      23,
+      0,
+      "IMAGE"
+    ],
+    [
+      48,
+      4,
+      1,
+      35,
+      1,
+      "CLIP"
+    ],
+    [
+      50,
+      35,
+      0,
+      26,
+      0,
+      "MODEL"
+    ],
+    [
+      59,
+      3,
+      0,
+      37,
+      1,
+      "VAE"
+    ],
+    [
+      60,
+      12,
+      0,
+      37,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      61,
+      13,
+      0,
+      37,
+      3,
+      "CONDITIONING"
+    ],
+    [
+      62,
+      1,
+      0,
+      37,
+      0,
+      "MODEL"
+    ],
+    [
+      63,
+      5,
+      0,
+      35,
+      0,
+      "MODEL"
+    ],
+    [
+      64,
+      37,
+      0,
+      19,
+      0,
+      "LATENT"
+    ],
+    [
+      67,
+      39,
+      0,
+      10,
+      0,
+      "STRING"
+    ],
+    [
+      68,
+      39,
+      0,
+      11,
+      0,
+      "*"
+    ],
+    [
+      28,
+      12,
+      0,
+      26,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      29,
+      13,
+      0,
+      26,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      65,
+      37,
+      0,
+      26,
+      3,
+      "LATENT"
+    ],
+    [
+      53,
+      15,
+      0,
+      37,
+      6,
+      "INT"
+    ],
+    [
+      54,
+      15,
+      1,
+      37,
+      7,
+      "INT"
+    ],
+    [
+      66,
+      16,
+      0,
+      37,
+      5,
+      "INT"
+    ],
+    [
+      69,
+      20,
+      0,
+      37,
+      4,
+      "IMAGE"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "Models",
+      "bounding": [
+        -1346.2440055219292,
+        110,
+        330,
+        840
+      ],
+      "color": "#b58b2a",
+      "flags": {}
+    },
+    {
+      "id": 2,
+      "title": "Reference",
+      "bounding": [
+        -986.2270336725242,
+        110,
+        407.7232884821166,
+        850
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    },
+    {
+      "id": 3,
+      "title": "Multi Angle + Prompt",
+      "bounding": [
+        -558.2844978712428,
+        110,
+        1160,
+        790
+      ],
+      "color": "#a1309b",
+      "flags": {}
+    },
+    {
+      "id": 4,
+      "title": "Generation",
+      "bounding": [
+        643.3333333332987,
+        110,
+        637.5721148372709,
+        839.142904286627
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    },
+    {
+      "id": 5,
+      "title": "Fix",
+      "bounding": [
+        1310.9073583194363,
+        110,
+        360.51992187500014,
+        839.142904286627
+      ],
+      "color": "#8A8",
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.7260000000000614,
+      "offset": [
+        702.4651648114361,
+        -86.68362645185672
+      ]
+    },
+    "anomalous_hashes": {
+      "1_Anima\\Pearly perfect toon v2.safetensors": {
+        "hash": "",
+        "size": 4182302400,
+        "url": ""
+      },
+      "1_Anima/Pearly perfect toon v2.safetensors": {
+        "hash": "",
+        "size": 4182302400,
+        "url": ""
+      },
+      "2_qwen_3_06b_base.safetensors": {
+        "hash": "",
+        "size": 1192135096,
+        "url": ""
+      },
+      "3_qwen_image_vae.safetensors": {
+        "hash": "",
+        "size": 253806246,
+        "url": ""
+      },
+      "4_Anima\\control\\Turbo-ANIMA-v4.safetensors": {
+        "hash": "",
+        "size": 280194468,
+        "url": ""
+      },
+      "4_Anima/control/Turbo-ANIMA-v4.safetensors": {
+        "hash": "",
+        "size": 280194468,
+        "url": ""
+      },
+      "35_Anima\\control\\Turbo-ANIMA-v4.safetensors": {
+        "hash": "",
+        "size": 280194468,
+        "url": ""
+      },
+      "35_Anima/control/Turbo-ANIMA-v4.safetensors": {
+        "hash": "",
+        "size": 280194468,
+        "url": ""
+      },
+      "37_Anima\\reference\\anima-role-ref-kv-v3.1.safetensors": {
+        "hash": "",
+        "size": 265335056,
+        "url": ""
+      },
+      "37_Anima/reference/anima-role-ref-kv-v3.1.safetensors": {
+        "hash": "",
+        "size": 265335056,
+        "url": ""
+      }
+    },
+    "frontendVersion": "1.61.21"
+  },
+  "extensions": {
+    "seed_widgets": {
+      "16": 0,
+      "26": 0,
+      "37": 1
+    }
+  },
+  "version": 0.4,
+  "seed_widgets": {
+    "16": 0,
+    "26": 0,
+    "37": 1
+  }
+}

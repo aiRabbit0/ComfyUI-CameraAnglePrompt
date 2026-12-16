@@ -1,0 +1,388 @@
+{
+  "1": {
+    "inputs": {
+      "unet_name": "Anima\\Pearly perfect toon v2.safetensors",
+      "weight_dtype": "default"
+    },
+    "class_type": "UNETLoader",
+    "_meta": {
+      "title": "Base model",
+      "cnr_id": "comfy-core",
+      "ver": "0.44.2"
+    }
+  },
+  "2": {
+    "inputs": {
+      "clip_name": "qwen_3_06b_base.safetensors",
+      "type": "stable_diffusion",
+      "device": "default"
+    },
+    "class_type": "CLIPLoader",
+    "_meta": {
+      "title": "Load CLIP",
+      "cnr_id": "comfy-core",
+      "ver": "0.44.2"
+    }
+  },
+  "3": {
+    "inputs": {
+      "vae_name": "qwen_image_vae.safetensors"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "Load VAE",
+      "cnr_id": "comfy-core",
+      "ver": "0.44.2"
+    }
+  },
+  "4": {
+    "inputs": {
+      "PowerLoraLoaderHeaderWidget": {
+        "type": "PowerLoraLoaderHeaderWidget"
+      },
+      "lora_1": {
+        "on": false,
+        "lora": "Anima\\control\\Turbo-ANIMA-v4.safetensors",
+        "strength": 1
+      },
+      "➕ Add Lora": "",
+      "model": [
+        "1",
+        0
+      ],
+      "clip": [
+        "2",
+        0
+      ]
+    },
+    "class_type": "Power Lora Loader (rgthree)",
+    "_meta": {
+      "title": "LoRAs (Turbo OFF por defecto)",
+      "cnr_id": "rgthree-comfy",
+      "ver": "1.0.2610300006"
+    }
+  },
+  "5": {
+    "inputs": {
+      "attention": "comfy kitchen attention",
+      "model": [
+        "4",
+        0
+      ]
+    },
+    "class_type": "ModelAttentionBackend",
+    "_meta": {
+      "title": "Model Attention Backend",
+      "cnr_id": "comfy-core",
+      "ver": "0.44.2"
+    }
+  },
+  "6": {
+    "inputs": {
+      "positive": ""
+    },
+    "class_type": "easy positive",
+    "_meta": {
+      "title": "Positive (escena, sin personaje)",
+      "cnr_id": "comfyui-easy-use",
+      "ver": "1.4.1"
+    }
+  },
+  "7": {
+    "inputs": {
+      "negative": ""
+    },
+    "class_type": "easy negative",
+    "_meta": {
+      "title": "Negative",
+      "cnr_id": "comfyui-easy-use",
+      "ver": "1.4.1"
+    }
+  },
+  "10": {
+    "inputs": {
+      "string_a": [
+        "39",
+        0
+      ],
+      "string_b": [
+        "6",
+        0
+      ],
+      "delimiter": ","
+    },
+    "class_type": "StringConcatenate",
+    "_meta": {
+      "title": "Angulo + Escena",
+      "cnr_id": "comfy-core",
+      "ver": "0.44.2"
+    }
+  },
+  "11": {
+    "inputs": {
+      "source": [
+        "39",
+        0
+      ]
+    },
+    "class_type": "PreviewAny",
+    "_meta": {
+      "title": "Preview angulo",
+      "cnr_id": "comfy-core",
+      "ver": "0.44.2"
+    }
+  },
+  "12": {
+    "inputs": {
+      "text": [
+        "10",
+        0
+      ],
+      "clip": [
+        "4",
+        1
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "Positive (angulo + escena)",
+      "cnr_id": "comfy-core",
+      "ver": "0.44.2"
+    }
+  },
+  "13": {
+    "inputs": {
+      "text": [
+        "7",
+        0
+      ],
+      "clip": [
+        "4",
+        1
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "Negative",
+      "cnr_id": "comfy-core",
+      "ver": "0.44.2"
+    }
+  },
+  "15": {
+    "inputs": {
+      "aspect_ratio": "2:3 (Portrait Photo)",
+      "megapixels": 1,
+      "multiple": 16
+    },
+    "class_type": "ResolutionSelector",
+    "_meta": {
+      "title": "Resolution Selector",
+      "cnr_id": "comfy-core",
+      "ver": "0.44.2"
+    }
+  },
+  "16": {
+    "inputs": {
+      "seed": 590236450313840
+    },
+    "class_type": "Seed (rgthree)",
+    "_meta": {
+      "title": "Seed (rgthree)",
+      "cnr_id": "rgthree-comfy",
+      "ver": "1.0.2610300006"
+    }
+  },
+  "19": {
+    "inputs": {
+      "samples": [
+        "37",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "VAE Decode",
+      "cnr_id": "comfy-core",
+      "ver": "0.44.2"
+    }
+  },
+  "20": {
+    "inputs": {
+      "image": "example.png"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "Reference (left)",
+      "cnr_id": "comfy-core",
+      "ver": "0.44.2"
+    }
+  },
+  "23": {
+    "inputs": {
+      "filename_prefix": "ComfyUI",
+      "images": [
+        "27",
+        0
+      ]
+    },
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "Save Image",
+      "cnr_id": "comfy-core",
+      "ver": "0.44.2"
+    }
+  },
+  "26": {
+    "inputs": {
+      "seed": 856366894916398,
+      "steps": 12,
+      "cfg": 1,
+      "sampler_name": "er_sde",
+      "scheduler": "simple",
+      "denoise": 0.29999999999999993,
+      "model": [
+        "35",
+        0
+      ],
+      "positive": [
+        "12",
+        0
+      ],
+      "negative": [
+        "13",
+        0
+      ],
+      "latent_image": [
+        "37",
+        0
+      ]
+    },
+    "class_type": "KSampler",
+    "_meta": {
+      "title": "KSampler",
+      "cnr_id": "comfy-core",
+      "ver": "0.44.2"
+    }
+  },
+  "27": {
+    "inputs": {
+      "samples": [
+        "26",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "VAE Decode",
+      "cnr_id": "comfy-core",
+      "ver": "0.44.2"
+    }
+  },
+  "28": {
+    "inputs": {
+      "images": [
+        "19",
+        0
+      ]
+    },
+    "class_type": "PreviewImage",
+    "_meta": {
+      "title": "Preview Image",
+      "cnr_id": "comfy-core",
+      "ver": "0.44.2"
+    }
+  },
+  "35": {
+    "inputs": {
+      "PowerLoraLoaderHeaderWidget": {
+        "type": "PowerLoraLoaderHeaderWidget"
+      },
+      "lora_1": {
+        "on": true,
+        "lora": "Anima\\control\\Turbo-ANIMA-v4.safetensors",
+        "strength": 1
+      },
+      "➕ Add Lora": "",
+      "model": [
+        "5",
+        0
+      ],
+      "clip": [
+        "4",
+        1
+      ]
+    },
+    "class_type": "Power Lora Loader (rgthree)",
+    "_meta": {
+      "title": "Power Lora Loader (rgthree)",
+      "cnr_id": "rgthree-comfy",
+      "ver": "1.0.2610300006"
+    }
+  },
+  "37": {
+    "inputs": {
+      "adapter": "Anima\\reference\\anima-role-ref-kv-v3.1.safetensors",
+      "seed": [
+        "16",
+        0
+      ],
+      "width": [
+        "15",
+        0
+      ],
+      "height": [
+        "15",
+        1
+      ],
+      "steps": 28,
+      "cfg": 4,
+      "model": [
+        "1",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ],
+      "positive": [
+        "12",
+        0
+      ],
+      "negative": [
+        "13",
+        0
+      ],
+      "reference": [
+        "20",
+        0
+      ]
+    },
+    "class_type": "AnimaRoleRefKV",
+    "_meta": {
+      "title": "Anima Role Ref KV",
+      "ver": "unknown"
+    }
+  },
+  "39": {
+    "inputs": {
+      "rotate": 0,
+      "vertical": 0,
+      "zoom": 0,
+      "style": "tags",
+      "extra_tags": ""
+    },
+    "class_type": "CameraAnglePrompt",
+    "_meta": {
+      "title": "Camara (angulo)",
+      "ver": "unknown"
+    }
+  }
+}
